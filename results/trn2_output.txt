@@ -1,0 +1,55 @@
+$ python run.py index_put 2
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+mask=index_put N=2
+  cpu loss      0.954261
+  eager loss    0.954261
+  compiled: [NCC_IBCG901] BIRCodeGenLoop assertion error: neuronxcc/starfish/penguin/targets/codegen/BirCodeGenLoop.py:1138: - Please open a support ticket at https://github.com/aws-n
+RESULT: BUG REPRODUCED (compiler error)
+
+$ python run.py index_put 8
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+mask=index_put N=8
+  cpu loss      2.828416
+  eager loss    2.828417
+  compiled: [NCC_IBCG901] BIRCodeGenLoop assertion error: neuronxcc/starfish/penguin/targets/codegen/BirCodeGenLoop.py:1138: - Please open a support ticket at https://github.com/aws-n
+RESULT: BUG REPRODUCED (compiler error)
+
+$ python run.py index_put 64
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+mask=index_put N=64
+  cpu loss      4.882299
+  eager loss    4.882300
+  compiled: [NCC_IBCG901] BIRCodeGenLoop assertion error: neuronxcc/starfish/penguin/targets/codegen/BirCodeGenLoop.py:1138: - Please open a support ticket at https://github.com/aws-n
+RESULT: BUG REPRODUCED (compiler error)
+
+$ python run.py index_put 128
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+mask=index_put N=128
+  cpu loss      5.570417
+  eager loss    5.570417
+  compiled loss 5.570417, max grad diff 1.2e-09
+RESULT: compiles and matches
+
+$ python run.py index_put 512
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+mask=index_put N=512
+  cpu loss      6.969817
+  eager loss    6.969816
+  compiled loss 6.969816, max grad diff 3.2e-10
+RESULT: compiles and matches
+
+$ python run.py eye 8
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+mask=eye N=8
+  cpu loss      2.828416
+  eager loss    2.828417
+  compiled loss 2.828417, max grad diff 1.6e-08
+RESULT: compiles and matches
+
+$ python run.py eye 64
+torch 2.14.0+cpu, torch-neuronx 2.14.3.1.5+b3b0a82, neuronx-cc 2.29.40821.0+49bd17bc, Python 3.12.3
+mask=eye N=64
+  cpu loss      4.882299
+  eager loss    4.882300
+  compiled loss 4.882300, max grad diff 1.7e-09
+RESULT: compiles and matches
